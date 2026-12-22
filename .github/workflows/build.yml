@@ -9,6 +9,10 @@ jobs:
         with: { distribution: temurin, java-version: 17 }
       - uses: gradle/actions/setup-gradle@v4
         with: { gradle-version: '8.7' }
-      - run: unzip -o SteeringBridge.zip && gradle assembleDebug
+      - run: |
+          unzip -o SteeringBridge.zip
+          echo "android.compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }" >> app/build.gradle
+          echo "android.useAndroidX=true" >> gradle.properties
+          gradle assembleDebug
       - uses: actions/upload-artifact@v4
         with: { name: WheelBridge, path: app/build/outputs/apk/debug/*.apk }
